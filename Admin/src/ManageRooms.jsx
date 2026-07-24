@@ -35,7 +35,7 @@ export default function AdminRooms() {
 
   const fetchRooms = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/rooms");
+      const res = await axios.get("https://staysphere-mern-production.up.railway.app/api/rooms");
       console.log("Fetched rooms:", res.data.data);
       setRooms(res.data.data);
       setLoading(false);
@@ -75,10 +75,13 @@ export default function AdminRooms() {
       if (formData.image) fd.append("image", formData.image);
 
       if (isEditing) {
-        await axios.put(`http://localhost:5000/api/rooms/${editRoomId}`, fd);
+        await axios.put(`https://staysphere-mern-production.up.railway.app/api/rooms/${editRoomId}`, fd);
         alert("Room Updated Successfully");
       } else {
-        const response = await axios.post("http://localhost:5000/api/rooms", fd);
+        const response = await axios.post(
+          "https://staysphere-mern-production.up.railway.app/api/rooms",
+          fd,
+        );
         console.log("Room added:", response.data);
         alert("Room Added Successfully");
       }
@@ -121,7 +124,7 @@ export default function AdminRooms() {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this room?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/rooms/${id}`);
+        await axios.delete(`https://staysphere-mern-production.up.railway.app/api/rooms/${id}`);
         alert("Room Deleted Successfully");
         fetchRooms();
       } catch (error) {
@@ -153,9 +156,6 @@ export default function AdminRooms() {
           <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600 mb-4">
             Manage Rooms
           </h1>
-          <p className="text-lg text-gray-700">
-            Add, edit, or delete hotel rooms
-          </p>
         </div>
 
         {/* Form Section */}
@@ -192,19 +192,39 @@ export default function AdminRooms() {
                 <label className="block text-gray-700 font-semibold mb-2 text-sm">
                   Room Number
                 </label>
+
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                     <Hash className="h-5 w-5 text-amber-600" />
                   </div>
-                  <input
-                    type="text"
+
+                  <select
                     name="roomNumber"
-                    placeholder="e.g., 101"
                     value={formData.roomNumber}
                     onChange={handleChange}
                     required
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100 transition-all duration-300"
-                  />
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100 transition-all duration-300 bg-white"
+                  >
+                    <option value="">Select Room Number</option>
+
+                    <option value="101">101</option>
+                    <option value="102">102</option>
+                    <option value="103">103</option>
+                    <option value="104">104</option>
+                    <option value="105">105</option>
+
+                    <option value="201">201</option>
+                    <option value="202">202</option>
+                    <option value="203">203</option>
+                    <option value="204">204</option>
+                    <option value="205">205</option>
+
+                    <option value="301">301</option>
+                    <option value="302">302</option>
+                    <option value="303">303</option>
+                    <option value="304">304</option>
+                    <option value="305">305</option>
+                  </select>
                 </div>
               </div>
 
@@ -213,19 +233,26 @@ export default function AdminRooms() {
                 <label className="block text-gray-700 font-semibold mb-2 text-sm">
                   Room Type
                 </label>
+
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                     <Hotel className="h-5 w-5 text-amber-600" />
                   </div>
-                  <input
-                    type="text"
+
+                  <select
                     name="roomType"
-                    placeholder="e.g., Deluxe AC"
                     value={formData.roomType}
                     onChange={handleChange}
                     required
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100 transition-all duration-300"
-                  />
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-100 transition-all duration-300 bg-white"
+                  >
+                    <option value="">Select Room Type</option>
+                    <option value="Deluxe">Deluxe</option>
+                    <option value="Executive Room">Executive Room</option>
+                    <option value="Standard Room">Standard Room</option>
+                    <option value="Premium Suite">Premium Suite</option>
+                    <option value="Family Room">Family Room</option>
+                  </select>
                 </div>
               </div>
 
@@ -349,11 +376,11 @@ export default function AdminRooms() {
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           console.log("Image failed to load:", room.image);
-                          e.target.style.display = 'none';
+                          e.target.style.display = "none";
                         }}
                       />
                     ) : null}
-                    {(!room.image || !room.image.includes('http')) && (
+                    {(!room.image || !room.image.includes("http")) && (
                       <div className="w-full h-full flex items-center justify-center absolute inset-0">
                         <ImageIcon className="w-16 h-16 text-white/40" />
                       </div>
