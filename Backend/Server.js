@@ -8,13 +8,13 @@ import roomRoute from './routes/roomRoute.js';
 import bookingRoute from './routes/bookingRoute.js';
 
 
-
-
 const app = express();
 
 
 app.use(cors());
+
 app.use(express.json());
+
 DB();
 
 app.use('/api/users',authRoute);

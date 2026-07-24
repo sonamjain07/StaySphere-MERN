@@ -53,7 +53,6 @@ export async function login(req, res) {
 
 export async function logout(req, res) {
   try {
-    // Invalidate the token on client side
     res.status(200).json({ message: "Logged out successfully" });
   } catch (error) {
     res.status(500).json({ message: "Something went wrong" });

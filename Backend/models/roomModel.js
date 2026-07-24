@@ -1,35 +1,35 @@
 import mongoose from "mongoose";
 
 const roomSchema = new mongoose.Schema(
-  {
-    image: {
-      type: String,
-      required: true,
+{
+    image:{
+        type:String,
+        required:true,
     },
-    description: {
-      type: String,
+    description:{
+        type:String,
     },
-    roomNumber: {
-      type: String,
-      required: true,
-      unique: true,
+    roomNumber:{
+        type:String,
+        required:true,
+        unique:true,
     },
-    roomType: {
-      type: String,
-      required: true,
+    roomType:{
+        type:String,
+        required:true,
     },
-    price: {
-      type: Number,
-      required: true,
+    price:{
+        type:Number,
+        required:true,
     },
-    isAvailable: {
-      type: Boolean,
-      default: true,
+    isAvailable:{
+        type:Boolean,
+        default:true,
     },
-  },
-  {
-    timestamps: true,
-  }
+},
+{
+    timestamps:true,
+}
 );
 
 export default mongoose.model("RoomModel", roomSchema);

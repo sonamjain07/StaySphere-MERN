@@ -11,3 +11,4 @@ export default async function DB() {
     console.error("Database connection failed:", error);
   }
 }
+  
