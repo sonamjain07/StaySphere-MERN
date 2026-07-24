@@ -13,9 +13,12 @@ export default function Review() {
 
   // Load reviews from localStorage when page loads
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("reviews")) || [];
-    setReviews(saved);
-  }, []);
+  const saved = localStorage.getItem("reviews");
+
+  if (saved) {
+    setReviews(JSON.parse(saved));
+  }
+}, []);
 
   // Handle input update
   const handleChange = (e) => {
@@ -48,23 +51,39 @@ export default function Review() {
 
   // Submit or Update Review
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!validate()) {
-      alert("Please fill the form correctly.");
-      return;
-    }
+  if (!validate()) {
+    alert("Please fill the form correctly.");
+    return;
+  }
 
-
-    // Reset form
-    setForm({
-      name: "",
-      rating: "",
-      review: "",
-    });
-
-    setErrors({});
+  const newReview = {
+    id: Date.now(),
+    name: form.name,
+    rating: Number(form.rating),
+    review: form.review,
+    date: new Date().toLocaleDateString(),
   };
+
+  const updatedReviews = [...reviews, newReview];
+
+  setReviews(updatedReviews);
+
+  localStorage.setItem(
+    "reviews",
+    JSON.stringify(updatedReviews)
+  );
+
+  // Reset form
+  setForm({
+    name: "",
+    rating: "",
+    review: "",
+  });
+
+  setErrors({});
+};
 
   
 

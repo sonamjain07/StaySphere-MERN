@@ -24,7 +24,7 @@ export default function Booking() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:5000/api/bookings",
+        "https://staysphere-mern-production.up.railway.app/api/bookings",
         {
           roomId,
           checkInDate,

@@ -14,7 +14,7 @@ export default function Rooms() {
 
   const fetchRooms = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/rooms");
+      const response = await axios.get("https://staysphere-mern-production.up.railway.app/api/rooms");
       console.log("Rooms data:", response.data.data);
       setRooms(response.data.data);
       setLoading(false);
